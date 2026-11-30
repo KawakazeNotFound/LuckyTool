@@ -123,7 +123,6 @@ Entries for versions before `1.3.5_beta` are currently only available in the
 - Remove the battery restriction plugin C17
 - Remove the word limit for saving and renaming files v17.9.16(064a5da)
 - Remove the image save watermark of the Pictorial lock screen v40.10.15.2(4e15fb0)
-- Restore "Disable FLAG_SECURE": screenshots, screen recording and casting work on protected screens, screenshot/recording detection is blocked, casting displays stay private, and the ColorOS 17 private secure-layer check is covered
 
 #### Changed
 
