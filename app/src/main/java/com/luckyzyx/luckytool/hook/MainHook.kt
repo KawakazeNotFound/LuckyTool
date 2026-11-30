@@ -18,6 +18,8 @@ import com.luckyzyx.luckytool.hook.hookers.HookClaw
 import com.luckyzyx.luckytool.hook.hookers.HookCloudService
 import com.luckyzyx.luckytool.hook.hookers.HookCorePatch
 import com.luckyzyx.luckytool.hook.hookers.HookDirectUI
+import com.luckyzyx.luckytool.hook.hookers.HookDisableFlagSecure
+import com.luckyzyx.luckytool.hook.hookers.HookDisableFlagSecureApp
 import com.luckyzyx.luckytool.hook.hookers.HookEngineerMode
 import com.luckyzyx.luckytool.hook.hookers.HookExternalStorage
 import com.luckyzyx.luckytool.hook.hookers.HookFileManager
@@ -94,6 +96,7 @@ import java.io.File
         "com.oplus.cosa",
         "com.heytap.cloud",
         "com.oplus.screenshot",
+        "com.oplus.screenrecorder",
         "com.oplus.ota",
         "com.oplus.sau",
         "com.heytap.pictorial",
@@ -175,9 +178,11 @@ class MainHook : YukiHookXposedModule {
         loadSystem(HookAndroid)
         //核心破解
         loadSystem(HookCorePatch)
+        //禁用安全标记（system_server 侧）
+        loadSystem(HookDisableFlagSecure)
 
         //系统界面
-        loadApp("com.android.systemui", HookSystemUI)
+        loadApp("com.android.systemui", HookSystemUI, HookDisableFlagSecureApp)
 
         //经典主题 Clock
         loadApp("com.oplus.keyguard.clock.base", HookKeyguardClock)
@@ -197,7 +202,11 @@ class MainHook : YukiHookXposedModule {
         loadApp("com.oplus.uiengine", HookUIEngine)
 
         //截屏
-        loadApp("com.oplus.screenshot", HookScreenshot)
+        loadApp("com.oplus.screenshot", HookScreenshot, HookDisableFlagSecureApp)
+        //应用平台服务（截图安全标记）
+        loadApp("com.oplus.appplatform", HookDisableFlagSecureApp)
+        //录屏（安全图层事件）
+        loadApp("com.oplus.screenrecorder", HookDisableFlagSecureApp)
 
         //安全中心
         loadApp("com.oplus.safecenter", HookSafeCenter)

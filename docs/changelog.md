@@ -121,6 +121,7 @@ in [TG Channel’s associated groups](https://t.me/LuckyTool)**
 - 移除电池限制插件 C17
 - 移除保存与重命名文件字数限制 v17.9.16 (064a5da)
 - 移除乐划锁屏图片保存水印 v40.10.15.2 (4e15fb0)
+- 恢复「禁用FLAG_SECURE」：解除截图/录屏/投屏限制，屏蔽截图与录屏检测，投屏虚拟屏不再对第三方应用可见，适配 ColorOS 17 私有安全层判定
 
 #### 更改
 
